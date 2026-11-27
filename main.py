@@ -17,6 +17,8 @@ Keep the lamp on a while longer. The next words will wait."""
 
 
 def main() -> None:
+    if not TEXT.strip() or not 1 <= len(TEXT) <= 1000:
+        raise ValueError("entry text must be 1 to 1000 characters, not only whitespace")
     output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     output_dir.mkdir(parents=True, exist_ok=True)
     output_path = output_dir / "entry.txt"
